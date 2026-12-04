@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadowing FR · B2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Shadowing <span class="badge">FR · B2</span></h1>
+    <button id="btn-help" class="ghost" title="Jak ćwiczyć?">?</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>Teksty</h2>
+      <ul id="text-list"></ul>
+      <button id="btn-custom" class="ghost full">+ Własny tekst</button>
+    </aside>
+
+    <main>
+      <section class="panel" id="settings">
+        <div class="field">
+          <label for="voice">Lektor</label>
+          <select id="voice"></select>
+        </div>
+        <div class="field">
+          <label for="rate">Tempo <output id="rate-out">0.90×</output></label>
+          <input id="rate" type="range" min="0.5" max="1.3" step="0.05" value="0.9">
+        </div>
+        <div class="field">
+          <label for="mode">Tryb</label>
+          <select id="mode">
+            <option value="echo">Echo – lektor, potem pauza na powtórzenie</option>
+            <option value="shadow">Shadowing – mówisz razem z lektorem</option>
+            <option value="listen">Tylko słuchanie</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reps">Powtórzenia zdania</label>
+          <input id="reps" type="number" min="1" max="10" value="2">
+        </div>
+        <div class="field">
+          <label for="pause">Długość pauzy <output id="pause-out">1.3×</output></label>
+          <input id="pause" type="range" min="0.8" max="2.5" step="0.1" value="1.3">
+        </div>
+        <div class="field checks">
+          <label><input type="checkbox" id="show-fr" checked> Tekst FR</label>
+          <label><input type="checkbox" id="show-pl"> Tłumaczenie PL</label>
+          <label><input type="checkbox" id="auto-next" checked> Auto: następne zdanie</label>
+          <label><input type="checkbox" id="auto-check"> Auto-ocena w pauzie</label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="text-head">
+          <div>
+            <p class="theme" id="text-theme"></p>
+            <h2 id="text-title"></h2>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress"><div id="progress-bar"></div></div>
+            <span id="progress-label"></span>
+          </div>
+        </div>
+        <ol id="sentences" class="sentences"></ol>
+      </section>
+
+      <section class="panel controls">
+        <div class="transport">
+          <button id="btn-prev" title="Poprzednie (←)">⏮</button>
+          <button id="btn-play" class="primary" title="Odtwórz / pauza (spacja)">▶ Start</button>
+          <button id="btn-stop" title="Stop (Esc)">⏹</button>
+          <button id="btn-next" title="Następne (→)">⏭</button>
+          <button id="btn-once" title="Odsłuchaj zdanie raz (L)">🔊 Raz</button>
+        </div>
+        <div id="status" class="status">Wybierz zdanie i naciśnij Start.</div>
+
+        <div class="practice">
+          <button id="btn-rec" title="Nagraj siebie (R)">🎙 Nagraj się</button>
+          <audio id="my-audio" controls hidden></audio>
+          <button id="btn-compare" hidden title="Lektor, potem Twoje nagranie">⇄ Porównaj</button>
+          <button id="btn-done" class="ghost" title="Oznacz zdanie jako przećwiczone (D)">✓ Opanowane</button>
+        </div>
+        <div id="feedback" class="feedback" hidden>
+          <div class="score"><span id="score-val"></span><small>zgodności</small></div>
+          <div>
+            <p class="fb-label">Rozpoznano:</p>
+            <p id="heard" class="heard"></p>
+            <p class="fb-label">Porównanie z oryginałem:</p>
+            <p id="diff" class="diff"></p>
+          </div>
+        </div>
+        <p id="rec-unsupported" class="hint" hidden>Rozpoznawanie mowy działa w Chrome i Edge. Nagrywanie i odsłuch działają wszędzie.</p>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dlg-custom">
+    <form method="dialog">
+      <h2>Własny tekst</h2>
+      <label>Tytuł <input id="custom-title" required placeholder="np. Artykuł z Le Monde"></label>
+      <label>Tekst po francusku <textarea id="custom-text" rows="10" required placeholder="Wklej tekst – zostanie podzielony na zdania."></textarea></label>
+      <menu>
+        <button value="cancel" formnovalidate class="ghost">Anuluj</button>
+        <button value="ok" class="primary" id="custom-save">Dodaj</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-help">
+    <form method="dialog">
+      <h2>Jak ćwiczyć shadowing?</h2>
+      <ol>
+        <li><b>Posłuchaj</b> całego tekstu w trybie „Tylko słuchanie”, z tłumaczeniem PL.</li>
+        <li><b>Echo:</b> lektor czyta zdanie, a w pauzie powtarzasz je na głos, naśladując melodię, rytm i łączenia (<i>liaisons</i>).</li>
+        <li><b>Shadowing:</b> mów jednocześnie z lektorem, z opóźnieniem ok. pół sekundy. Zacznij od tempa 0.8×.</li>
+        <li><b>Nagraj się</b> i porównaj z lektorem. Auto-ocena pokaże słowa, których nie rozpoznano.</li>
+        <li>Na koniec wyłącz tekst FR i powtarzaj tylko ze słuchu.</li>
+      </ol>
+      <p class="hint">Skróty: spacja – start/pauza, ← → – zdania, L – odsłuchaj raz, R – nagrywanie, D – opanowane, Esc – stop.</p>
+      <p class="hint">Głos lektora pochodzi z syntezatora mowy w przeglądarce. Najlepiej brzmią głosy „Google français” (Chrome) i „Amélie”/„Thomas” (Safari/macOS).</p>
+      <menu><button class="primary">OK</button></menu>
+    </form>
+  </dialog>
+
+  <script src="texts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
