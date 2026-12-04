@@ -28,7 +28,7 @@ python3 -m http.server 8000
 
 i wejść na http://localhost:8000.
 
-Po wypchnięciu na GitLab aplikacja publikuje się automatycznie na **GitLab Pages** (`.gitlab-ci.yml`).
+Wersja online (GitHub Pages): https://soniaklaudia.github.io/french-shadowing/
 
 ## Skróty klawiszowe
 
